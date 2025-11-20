@@ -7,8 +7,8 @@ use Illuminate\Support\Facades\Validator;
 abstract class Controller
 {
     public function formValidation($request, $items){
-        $validate = Validator::make($request, $items);
-        if ($validate->fails()) return abort(400, $validate->errors()->all()); 
+        $validate = Validator::make($request->all(), $items);
+        if ($validate->fails()) return abort(400, $validate->errors());
         else return null;
     }
     

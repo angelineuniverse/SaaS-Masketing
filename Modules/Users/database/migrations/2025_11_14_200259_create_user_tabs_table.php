@@ -14,7 +14,8 @@ return new class extends Migration
         Schema::create('user_tabs', function (Blueprint $table) {
             $table->id();
             $table->bigInteger('t_company_tabs_id');
-            $table->string('email');
+            $table->bigInteger('m_role_tabs_id');
+            $table->string('email')->unique();
             $table->string('name');
             $table->string('password');
             $table->tinyInteger('isactive')->default(0)->comment('0 = not active');

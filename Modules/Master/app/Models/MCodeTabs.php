@@ -24,7 +24,7 @@ class MCodeTabs extends Model
 
     public static function generateCode($prefix)
     {
-        $serial = self::find($prefix);
+        $serial = self::where('preffix', $prefix)->first();
         if ($serial->year != date("y")) {
             $serial->update([
                 'year' => date("y"),

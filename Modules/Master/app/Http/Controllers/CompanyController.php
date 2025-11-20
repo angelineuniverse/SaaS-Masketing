@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use Modules\Master\Emails\SendConfirmationEmail;
 use Modules\Master\Models\MCodeTabs;
 use Modules\Master\Models\TCompanyTabs;
 
@@ -25,7 +27,7 @@ class CompanyController extends Controller
     {
         $company = $this->tCompanyTabs
             ->where('m_status_tabs_id', 2)
-            ->where('expired_date','<', Carbon::now())
+            ->where('expired_date', '>', Carbon::now())
             ->get();
         return $this->resMessage($company,'ALL DATA');
     }
@@ -46,6 +48,7 @@ class CompanyController extends Controller
             $request['expired_date'] = Carbon::now();
             $request['m_status_tabs_id'] = 3;
             $company = $this->tCompanyTabs->create($request->all());
+            Mail::to($request->email)->send(new SendConfirmationEmail($company));
             DB::commit();
             return $this->resMessage($company,'CREATED SUCCESS');
         } catch (\Throwable $th) {
@@ -59,9 +62,8 @@ class CompanyController extends Controller
      */
     public function show($id)
     {
-        //
-
-        return response()->json([]);
+        $company = $this->tCompanyTabs->where('id', $id)->first();
+        return $this->resMessage($company, 'DETAIL COMPANY');
     }
 
     /**
@@ -69,9 +71,20 @@ class CompanyController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        $this->formValidation($request, [
+            'name' => 'required',
+            'email' => 'required',
+        ]);
 
-        return response()->json([]);
+        try {
+            DB::beginTransaction();
+            $company = $this->tCompanyTabs->where('id', $id)->update($request->all());
+            DB::commit();
+            return $this->resMessage($company, 'UPDATED SUCCESS');
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            abort(400, $th->getMessage());
+        }
     }
 
     /**

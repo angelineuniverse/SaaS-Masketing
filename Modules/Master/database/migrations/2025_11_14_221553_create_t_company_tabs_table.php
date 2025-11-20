@@ -17,7 +17,7 @@ return new class extends Migration
             $table->integer('m_status_tabs_id');
             $table->string('name');
             $table->text('address')->nullable();
-            $table->string('email');
+            $table->string('email')->unique();
             $table->string('contact')->nullable();
             $table->date('verify_date')->nullable();
             $table->date('expired_date');
