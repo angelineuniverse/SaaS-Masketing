@@ -13,9 +13,11 @@ return new class extends Migration
     {
         Schema::create('m_role_tabs', function (Blueprint $table) {
             $table->id();
-            $table->bigInteger('t_company_tabs_id');
+            $table->unsignedBigInteger('t_company_tabs_id');
             $table->string('name');
+            $table->tinyInteger('owner')->default(0)->comment('1 = owner');
             $table->timestamps();
+            $table->foreign('t_company_tabs_id')->on('t_company_tabs')->references('id')->cascadeOnDelete();
         });
     }
 

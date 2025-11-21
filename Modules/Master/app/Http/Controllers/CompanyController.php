@@ -9,15 +9,19 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Modules\Master\Emails\SendConfirmationEmail;
 use Modules\Master\Models\MCodeTabs;
+use Modules\Master\Models\MRoleTabs;
 use Modules\Master\Models\TCompanyTabs;
 
 class CompanyController extends Controller
 {
     protected $tCompanyTabs;
+    protected $mRoleTabs;
     public function __construct(
-        TCompanyTabs $tCompanyTabs
+        TCompanyTabs $tCompanyTabs,
+        MRoleTabs $mRoleTabs
     ) {
         $this->tCompanyTabs = $tCompanyTabs;
+        $this->mRoleTabs = $mRoleTabs;
     }
 
     /**
@@ -48,6 +52,11 @@ class CompanyController extends Controller
             $request['expired_date'] = Carbon::now();
             $request['m_status_tabs_id'] = 3;
             $company = $this->tCompanyTabs->create($request->all());
+            $this->mRoleTabs->create([
+                't_company_tabs_id' => $company->id,
+                'name' => 'Owner',
+                'owner' => 1
+            ]);
             Mail::to($request->email)->send(new SendConfirmationEmail($company));
             DB::commit();
             return $this->resMessage($company,'CREATED SUCCESS');

@@ -21,7 +21,8 @@ class UserTabs extends Authenticatable
         'password',
         'isactive',
         'verify',
-        'verify_date'
+        'verify_date',
+        'm_role_tabs_id',
     ];
 
     // protected static function newFactory(): UserTabsFactory

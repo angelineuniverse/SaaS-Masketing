@@ -8,16 +8,20 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
+use Modules\Master\Models\MRoleTabs;
 use Modules\Users\Emails\SendVerificationEmail;
 use Modules\Users\Models\UserTabs;
 
 class UsersController extends Controller
 {
     protected $userTabs;
+    protected $mRoleTabs;
     public function __construct(
-        UserTabs $userTabs
+        UserTabs $userTabs,
+        MRoleTabs $mRoleTabs
     ) {
         $this->userTabs = $userTabs;
+        $this->mRoleTabs = $mRoleTabs;
     }
 
     /**
@@ -79,6 +83,11 @@ class UsersController extends Controller
 
         try {
             DB::beginTransaction();
+            // Check Owner First Create
+            if (!$this->userTabs->where('t_company_tabs_id', $request->t_company_tabs_id)->first()) {
+                $role = $this->mRoleTabs->where('t_company_tabs_id', $request->t_company_tabs_id)->where('owner', 1)->first();
+                $request['m_role_tabs_id'] = $role->id;
+            }
             $request['password'] = Hash::make($request->password);
             $user = $this->userTabs->create($request->all());
             Mail::to($request->email)->send(new SendVerificationEmail($user));

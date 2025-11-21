@@ -13,11 +13,12 @@ return new class extends Migration
     {
         Schema::create('t_company_transaction_tabs', function (Blueprint $table) {
             $table->id();
-            $table->bigInteger('t_company_tabs_id');
+            $table->unsignedBigInteger('t_company_tabs_id');
             $table->bigInteger('bill');
             $table->bigInteger('payment');
             $table->integer('m_status_tabs_id');
             $table->timestamps();
+            $table->foreign('t_company_tabs_id')->on('t_company_tabs')->references('id')->cascadeOnDelete();
         });
     }
 

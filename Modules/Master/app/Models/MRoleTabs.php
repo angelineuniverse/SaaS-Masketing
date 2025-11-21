@@ -13,13 +13,20 @@ class MRoleTabs extends Model
     /**
      * The attributes that are mass assignable.
      */
+    public $timestamps = true;
     protected $fillable = [
         't_company_tabs_id',
         'name',
+        'owner'
     ];
 
-    // protected static function newFactory(): MRoleTabsFactory
-    // {
-    //     // return MRoleTabsFactory::new();
-    // }
+    public function company()
+    {
+        return $this->belongsTo(TCompanyTabs::class, 't_company_tabs_id', 'id');
+    }
+
+    public function permission()
+    {
+        return $this->belongsToMany(MRolePermissionTabs::class, 'id', 'm_role_id');
+    }
 }

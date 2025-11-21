@@ -11,14 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('m_menu_role_tabs', function (Blueprint $table) {
+        Schema::create('t_permission_detail_tabs', function (Blueprint $table) {
             $table->id();
-            $table->bigInteger('m_menu_id');
-            $table->bigInteger('m_role_id');
+            $table->unsignedBigInteger('m_role_permission_tabs_id');
             $table->boolean('can_create')->default(true);
             $table->boolean('can_read')->default(true);
             $table->boolean('can_update')->default(true);
             $table->boolean('can_delete')->default(true);
+            $table->foreign('m_role_permission_tabs_id')->on('m_role_permission_tabs')->references('id')->cascadeOnDelete();
         });
     }
 
@@ -27,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('m_menu_role_tabs');
+        Schema::dropIfExists('t_permission_detail_tabs');
     }
 };

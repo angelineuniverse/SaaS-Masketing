@@ -13,13 +13,19 @@ class MRolePermissionTabs extends Model
     /**
      * The attributes that are mass assignable.
      */
+    public $timestamps = false;
     protected $fillable = [
         'm_menu_id',
         'm_role_id'
     ];
 
-    // protected static function newFactory(): MRolePermissionTabsFactory
-    // {
-    //     // return MRolePermissionTabsFactory::new();
-    // }
+    public function role()
+    {
+        return $this->belongsToMany(MRoleTabs::class, 'm_role_id');
+    }
+
+    public function menu()
+    {
+        return $this->belongsToMany(MMenuTabs::class, 'm_menu_id');
+    }
 }

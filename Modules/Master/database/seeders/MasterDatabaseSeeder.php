@@ -13,7 +13,8 @@ class MasterDatabaseSeeder extends Seeder
     {
         $this->call([
             MasterStatusSeeder::class,
-            MasterCodeSeeder::class
+            MasterCodeSeeder::class,
+            MasterMenuSeeder::class
         ]);
     }
 }
